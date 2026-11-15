@@ -1,7 +1,7 @@
 # GoGdańsk
 
 Planer podróży komunikacją miejską ZTM Gdańsk (autobusy i tramwaje). Zamiast listy „najbliższych odjazdów” pokazuje
-kilka wariantów przejazdu, także z przesiadkami, i podpowiada, **kiedy wyjść**: odjazd „za minutę” bywa gorszy od
+kilka wariantów przejazdu, także z przesiadkami, i podpowiada, **kiedy wyjść**: odjazd „za minutę” bywa gorszy od 
 późniejszego, więc aplikacja szuka w oknie czasowym i potrafi powiedzieć „wyjdź 12 minut później, dojedziesz o tej samej porze”.
 
 - **Wersja online:** https://jpvibes.pl/gogdansk/ (tam działa też asystent głosowy AI)
