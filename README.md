@@ -5,7 +5,7 @@ kilka wariantów przejazdu, także z przesiadkami, i podpowiada, **kiedy wyjść
 późniejszego, więc aplikacja szuka w oknie czasowym i potrafi powiedzieć „wyjdź 12 minut później, dojedziesz o tej samej porze”.
 
 - **Wersja online:** https://jpvibes.pl/gogdansk/ (tam działa też asystent głosowy AI)
-- **Wideo z prezentacją (ok. 2 min, lektorka):** [pełna jakość 1080p](https://jpvibes.pl/gogdansk/film/gogdansk.mp4) (też przycisk „Film” w aplikacji) lub [kopia w repozytorium](docs/demo.mp4)
+- **Wideo z prezentacją (ok. 2 min):** [pełna jakość 1080p](https://jpvibes.pl/gogdansk/film/gogdansk.mp4) (też przycisk „Film” w aplikacji) lub [kopia w repozytorium](docs/demo.mp4)
 - Zadanie rekrutacyjne na staż (Xelerit). Autor: Jan Pająk.
 
 > **Asystent głosowy AI nie zadziała po uruchomieniu lokalnym**, bo wymaga własnego klucza Google (Gemini), którego nie
