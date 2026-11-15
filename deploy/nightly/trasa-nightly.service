@@ -1,0 +1,11 @@
+[Unit]
+Description=Trasa Gdańsk: nocne kontrole jakości
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Dopasuj ścieżkę do miejsca, gdzie wgrano projekt.
+ExecStart=%h/trasa-gdansk/deploy/nightly/run_nightly.sh
+TimeoutStartSec=12h
+Nice=10

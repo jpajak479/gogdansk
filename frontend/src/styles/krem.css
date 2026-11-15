@@ -1,0 +1,608 @@
+/* Styl „Krem” (fawn): ciepły kremowy papier i espresso brąz */
+
+:root[data-design='krem'] {
+  color-scheme: only light;
+
+  --kr-brown: #3b2418;
+  --kr-brown-hover: #523424;
+  --kr-brown-muted: #6c4f3e;
+  --kr-caramel: #aa5a16;
+  --kr-caramel-border: #8a4710;
+  --kr-walk: #635952;
+  --kr-cream: #f2e8da;
+  --kr-card: #faf6ef;
+  --kr-subtle: #ede1cf;
+  --kr-border: rgb(59 36 24 / 0.16);
+  --kr-border-strong: rgb(59 36 24 / 0.28);
+
+  --bg: var(--kr-cream);
+  --surface: var(--kr-card);
+  --glass: rgb(250 246 239 / 0.94);
+  --glass-card: var(--kr-subtle);
+  --glass-border: var(--kr-border-strong);
+  --border: var(--kr-border);
+  --text: var(--kr-brown);
+  --muted: var(--kr-brown-muted);
+  --accent: var(--kr-brown);
+  --accent-text: var(--kr-cream);
+  --tram: var(--kr-caramel);
+  --bus: var(--kr-brown);
+  --walk: var(--kr-walk);
+  --ok: #1b6548;
+  --warn: #8c5206;
+  --danger: #a62c22;
+  --brand-go: var(--kr-cream);
+  --brand-city: var(--kr-cream);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-glass: 0 18px 40px rgb(59 36 24 / 0.16), 0 3px 10px rgb(59 36 24 / 0.08);
+  --shadow-soft: 0 4px 12px rgb(59 36 24 / 0.08);
+  --voice-halo-recording: radial-gradient(
+    circle,
+    rgb(225 29 72 / 0.22) 0%,
+    rgb(170 90 22 / 0.16) 42%,
+    transparent 74%
+  );
+  --voice-ring-border: rgb(190 18 60 / 0.46);
+  --voice-ring-bg: radial-gradient(circle, transparent 58%, rgb(225 29 72 / 0.12) 100%);
+  --voice-ring-shadow: 0 0 18px rgb(225 29 72 / 0.24), inset 0 0 10px rgb(170 90 22 / 0.16);
+  --voice-outer-ring-border: rgb(170 90 22 / 0.34);
+  --voice-wing-bg: linear-gradient(180deg, #c46a1a 0%, #aa5a16 52%, #8a4710 100%);
+  --voice-wing-glow: drop-shadow(0 0 6px rgb(170 90 22 / 0.26));
+
+  accent-color: var(--kr-brown);
+}
+
+html[data-design='krem'] .app {
+  background: var(--kr-cream);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .map .leaflet-tile-pane {
+  filter: sepia(18%) saturate(80%) brightness(102%) contrast(96%);
+}
+
+html[data-design='krem'] .panel-header,
+html[data-design='krem'] .app:not(.app--map) .site-header {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  padding: 10px 12px;
+  border-bottom: 3px solid var(--kr-brown-muted);
+}
+
+html[data-design='krem'] .app:not(.app--map) .site-header {
+  border-radius: 0 0 14px 14px;
+  margin-bottom: 12px;
+}
+
+html[data-design='krem'] .brand {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--kr-cream);
+  min-block-size: 38px;
+}
+
+html[data-design='krem'] .brand__mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.34));
+}
+
+html[data-design='krem'] .brand__go {
+  background: var(--kr-cream);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .brand__city {
+  color: var(--kr-cream);
+}
+
+html[data-design='krem'] .brand__tagline {
+  color: rgb(242 232 218 / 0.78);
+}
+
+html[data-design='krem'] nav {
+  background: rgb(242 232 218 / 0.1);
+  border: 1px solid rgb(242 232 218 / 0.22);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-design='krem'] nav a {
+  padding: 4px 12px;
+  min-block-size: 28px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  color: var(--kr-cream);
+}
+
+html[data-design='krem'] nav a:hover {
+  background: rgb(242 232 218 / 0.16);
+}
+
+html[data-design='krem'] nav a[aria-current='page'] {
+  background: var(--kr-cream);
+  color: var(--kr-brown);
+  box-shadow: none;
+}
+
+html[data-design='krem'] .voice-trigger {
+  border-radius: 999px;
+  background: rgb(242 232 218 / 0.12);
+  border: 1px solid rgb(242 232 218 / 0.24);
+  color: var(--kr-cream);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Przy otwartym asystencie „aktywna karta” przechodzi z Mapa / Moje trasy na mikrofon. */
+html[data-design='krem'] .planner--voice nav a[aria-current='page'] {
+  background: transparent;
+  color: var(--kr-cream);
+  box-shadow: none;
+}
+
+html[data-design='krem'] .voice-trigger[aria-expanded='true'] {
+  background: var(--kr-cream);
+  border-color: var(--kr-cream);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-trigger:hover:not([aria-expanded='true']) {
+  background: var(--kr-cream);
+  border-color: var(--kr-cream);
+  color: var(--kr-brown);
+}
+
+/* Nakładka głosowa Krem: jasne matowe szkło kremowe + espresso brąz */
+html[data-design='krem'] .voice-overlay {
+  background: rgb(242 232 218 / 0.9);
+  color: var(
+    --kr-brown
+  ); /* tekst bez własnej reguły (np. „Usłyszałem”, odpowiedź) dziedziczy ciemny kolor */
+  border-top: 1px solid rgb(59 36 24 / 0.14);
+}
+
+html[data-design='krem'] .voice-overlay__title,
+html[data-design='krem'] .voice-searching__title,
+html[data-design='krem'] .voice__mic-caption,
+html[data-design='krem'] .voice__proposal-label,
+html[data-design='krem'] .voice__heard-text {
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__hint,
+html[data-design='krem'] .voice__suggestions-label,
+html[data-design='krem'] .voice__heard-label,
+html[data-design='krem'] .voice__proposal-route,
+html[data-design='krem'] .voice__proposal-reason,
+html[data-design='krem'] .voice-searching__sub,
+html[data-design='krem'] .voice__hint-icon {
+  color: var(--kr-brown-muted);
+}
+
+html[data-design='krem'] .voice-overlay__close {
+  border-radius: 999px;
+  background: rgb(59 36 24 / 0.07);
+  border-color: rgb(59 36 24 / 0.18);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-overlay__close:hover {
+  background: rgb(59 36 24 / 0.14);
+}
+
+html[data-design='krem'] .voice__mic-wrap:not(.voice__mic-wrap--recording) .voice__halo {
+  background: radial-gradient(circle, rgb(59 36 24 / 0.24) 0%, transparent 72%);
+}
+
+html[data-design='krem'] .voice__mic-wrap:not(.voice__mic-wrap--recording) .voice__wave-ring {
+  border-color: rgb(59 36 24 / 0.28);
+}
+
+html[data-design='krem'] .voice__mic {
+  background: linear-gradient(180deg, #5c3d2c 0%, var(--kr-brown) 100%);
+  color: var(--kr-cream);
+  border-top-color: rgb(255 255 255 / 0.26);
+  box-shadow: 0 10px 28px -4px rgb(59 36 24 / 0.36);
+}
+
+html[data-design='krem'] .voice__mic:hover:not([aria-pressed='true']) {
+  background: linear-gradient(180deg, #6c4f3e 0%, #4b2f20 100%);
+  box-shadow: 0 12px 32px -4px rgb(59 36 24 / 0.44);
+}
+
+html[data-design='krem'] .voice__mic[aria-pressed='true'] {
+  background: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+  border-top-color: rgb(255 255 255 / 0.3);
+  box-shadow: 0 0 34px -4px rgb(225 29 72 / 0.45);
+}
+
+html[data-design='krem'] .voice-overlay__status {
+  background: rgb(59 36 24 / 0.08);
+  border-color: rgb(59 36 24 / 0.16);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-overlay__dot {
+  background: #be123c;
+  box-shadow: 0 0 8px rgb(190 18 60 / 0.5);
+}
+
+html[data-design='krem'] .voice-overlay__timer {
+  color: #9f1239;
+}
+
+html[data-design='krem'] .voice__text {
+  background: var(--kr-card);
+  border-color: var(--kr-border-strong);
+}
+
+html[data-design='krem'] .voice__text:focus-within {
+  border-color: var(--kr-brown);
+  background: #ffffff;
+}
+
+html[data-design='krem'] .voice__text:has(input:focus-visible) {
+  border-color: var(--kr-brown);
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgb(59 36 24 / 0.24);
+}
+
+html[data-design='krem'] .voice__text input {
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__text input::placeholder {
+  color: var(--kr-brown-muted);
+}
+
+html[data-design='krem'] .voice-overlay .voice__text .button--ghost:disabled {
+  background: rgb(59 36 24 / 0.09);
+  border-color: transparent;
+  color: var(--kr-brown-muted);
+  opacity: 1;
+}
+
+html[data-design='krem'] .voice-overlay .voice__text .button--ghost:not(:disabled) {
+  background: var(--kr-brown);
+  border-color: var(--kr-brown);
+  color: var(--kr-cream);
+  box-shadow: 0 3px 10px rgb(59 36 24 / 0.16);
+}
+
+html[data-design='krem'] .voice-overlay .voice__text .button--ghost:hover:not(:disabled) {
+  background: var(--kr-brown-hover);
+}
+
+html[data-design='krem'] .voice__chip {
+  background: var(--kr-card);
+  border-color: var(--kr-border);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__chip:hover:not(:disabled) {
+  background: rgb(59 36 24 / 0.1);
+  border-color: var(--kr-brown);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__chip-icon {
+  color: var(--kr-brown-muted);
+}
+
+html[data-design='krem'] .voice__chip:hover .voice__chip-icon {
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-overlay__close:focus-visible,
+html[data-design='krem'] .voice__mic:focus-visible,
+html[data-design='krem'] .voice__chip:focus-visible,
+html[data-design='krem'] .voice__proposal:focus-visible {
+  outline-color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__proposal {
+  background: var(--kr-card);
+  border-color: var(--kr-border-strong);
+  border-left-color: var(--kr-brown);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__proposal:hover {
+  background: #ffffff;
+  border-color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-overlay .button--ghost {
+  background: var(--kr-card);
+  border: 1px solid var(--kr-border-strong);
+  color: var(--kr-brown);
+  box-shadow: none;
+}
+
+html[data-design='krem'] .voice-overlay .notice {
+  background: var(--kr-card);
+  border-color: var(--kr-border-strong);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-overlay .notice a {
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice__progress {
+  accent-color: var(--kr-brown);
+}
+
+html[data-design='krem'] .voice-overlay .notice--error {
+  background: #fdeceb;
+  border-color: #d97a73;
+  color: #6b1611;
+}
+
+html[data-design='krem'] .composer__dot--from {
+  background: var(--kr-brown);
+}
+
+html[data-design='krem'] .composer__dot--to {
+  background: var(--kr-brown-muted);
+}
+
+html[data-design='krem'] .composer .composer__swap {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  border-color: transparent;
+}
+
+html[data-design='krem'] input[type='text'],
+html[data-design='krem'] input[type='datetime-local'],
+html[data-design='krem'] input[type='number'],
+html[data-design='krem'] input[type='time'],
+html[data-design='krem'] select {
+  background: var(--kr-card);
+  color: var(--kr-brown);
+  border-color: var(--kr-border-strong);
+}
+
+html[data-design='krem'] .button {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  border: 1px solid var(--kr-brown);
+  border-radius: 999px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgb(59 36 24 / 0.16);
+}
+
+html[data-design='krem'] .button:hover:not(:disabled) {
+  background: var(--kr-brown-hover);
+  border-color: var(--kr-brown-hover);
+}
+
+html[data-design='krem'] .button--ghost {
+  background: var(--kr-card);
+  color: var(--kr-brown);
+  border: 1px solid var(--kr-border-strong);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-design='krem'] .segmented {
+  background: var(--kr-subtle);
+  border: 1px solid var(--kr-border);
+  border-radius: 999px;
+  padding: 3px;
+  backdrop-filter: none;
+}
+
+html[data-design='krem'] .segmented__item span {
+  border-radius: 999px;
+  min-block-size: 32px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .segmented__item input:checked + span {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  box-shadow: none;
+}
+
+html[data-design='krem'] .banner {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  border: 0;
+  border-left: 5px solid var(--kr-brown-muted);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-design='krem'] .banner__pill {
+  background: var(--kr-cream);
+  color: var(--kr-brown);
+  border: 0;
+  font-weight: 800;
+}
+
+html[data-design='krem'] .variant {
+  background: var(--kr-card);
+  border: 1px solid var(--kr-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: none;
+}
+
+html[data-design='krem'] .variant--selected {
+  border-color: var(--kr-brown);
+  box-shadow:
+    inset 4px 0 0 var(--kr-brown),
+    0 6px 18px rgb(59 36 24 / 0.14);
+}
+
+html[data-design='krem'] .variant__duration {
+  background: rgb(59 36 24 / 0.11);
+  color: var(--kr-brown);
+  font-weight: 800;
+}
+
+html[data-design='krem'] .chip {
+  background: var(--kr-subtle);
+  border-color: var(--kr-border);
+  color: var(--kr-brown-muted);
+}
+
+html[data-design='krem'] .chip--realtime {
+  color: var(--ok);
+  border-color: rgb(27 101 72 / 0.36);
+}
+
+html[data-design='krem'] .line--bus {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+html[data-design='krem'] .map-vehicle--bus {
+  background: linear-gradient(135deg, #2d1b12 0%, var(--kr-brown) 100%);
+  color: var(--kr-cream);
+}
+
+html[data-design='krem'] .line--tram {
+  background: var(--kr-caramel);
+  color: var(--kr-card);
+  border: 1px solid var(--kr-caramel-border);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+html[data-design='krem'] .map-vehicle--tram {
+  background: linear-gradient(135deg, #984e12 0%, var(--kr-caramel) 100%);
+  color: #ffffff;
+  border-color: var(--kr-caramel-border);
+}
+
+html[data-design='krem'] .map-pin--from {
+  background: #1b6548;
+}
+
+html[data-design='krem'] .map-pin--via {
+  background: var(--kr-caramel);
+  color: var(--kr-card);
+}
+
+html[data-design='krem'] .map-pin--to {
+  background: var(--kr-brown);
+}
+
+html[data-design='krem'] .vehicle-card__metric {
+  background: var(--kr-subtle);
+}
+
+html[data-design='krem'] .transit-step--walk {
+  background: var(--kr-subtle);
+  color: var(--kr-brown);
+  border: 1px solid var(--kr-border-strong);
+}
+
+html[data-design='krem'] .fusion-bar__seg--walk {
+  background: repeating-linear-gradient(90deg, var(--kr-walk) 0 4px, transparent 4px 7px);
+  opacity: 0.92;
+}
+
+html[data-design='krem'] .fusion-bar__seg--bus {
+  background: var(--kr-brown);
+}
+
+html[data-design='krem'] .fusion-bar__seg--tram {
+  background: var(--kr-caramel);
+}
+
+html[data-design='krem'] .nearby__departure-row:first-child .nearby__countdown {
+  color: var(--kr-brown);
+  font-weight: 800;
+}
+
+html[data-design='krem'] .design-switcher {
+  background: rgb(250 246 239 / 0.94);
+  border-color: var(--kr-border-strong);
+  color: var(--kr-brown);
+}
+
+html[data-design='krem'] .design-switcher__btn:hover:not([aria-pressed='true']) {
+  background: rgb(59 36 24 / 0.1);
+}
+
+html[data-design='krem'] .design-switcher__btn[aria-pressed='true'] {
+  background: var(--kr-brown);
+  color: var(--kr-cream);
+  box-shadow: none;
+}
+
+html[data-design='krem'] .design-switcher__btn:not([aria-pressed='true']) .design-switcher__dot {
+  border-color: rgb(59 36 24 / 0.38);
+}
+
+html[data-design='krem'] .design-switcher__btn:focus-visible {
+  outline-color: var(--kr-brown);
+}
+
+@media (max-width: 420px) {
+  html[data-design='krem'] .panel-header {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 8px 10px;
+  }
+
+  html[data-design='krem'] .panel-header .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  html[data-design='krem'] .panel-header .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  html[data-design='krem'] .panel-header .brand__text {
+    font-size: 0.9rem;
+  }
+
+  html[data-design='krem'] .panel-header .brand__tagline {
+    font-size: 0.51rem;
+    letter-spacing: 0.01em;
+  }
+
+  html[data-design='krem'] .panel-header nav a {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 760px) {
+  html[data-design='krem'] .planner {
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: 396px;
+    border-radius: 16px;
+    background: var(--kr-cream);
+    border: 1px solid var(--kr-border-strong);
+    box-shadow: var(--shadow-glass);
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "voice": {
+    "model": "eleven_multilingual_v2",
+    "stability": 0.38,
+    "similarity_boost": 0.80,
+    "style": 0.38,
+    "use_speaker_boost": true,
+    "speed": 0.98
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "kicker": "01 · GoGdańsk · Styl Szałwia",
+      "title": "Planer podróży ZTM Gdańsk",
+      "min": 4.5,
+      "transition": "none",
+      "text": "GoGdańsk to planer podróży komunikacją miejską oparty na prawdziwych rozkładach.",
+      "spoken": "Goł Gdańsk to planer podróży komunikacją miejską oparty na prawdziwych rozkładach."
+    },
+    {
+      "id": "problem",
+      "kicker": "02 · Dlaczego warianty, nie lista",
+      "title": "Najbliższy odjazd nie zawsze wygrywa",
+      "min": 6.5,
+      "transition": "glass",
+      "text": "Mieszkańcy wiedzą, że odjazd za minutę bywa gorszy od późniejszego kursu. Dlatego GoGdańsk szuka w oknie czasowym i porównuje warianty.",
+      "spoken": "Mieszkańcy wiedzą, że odjazd za minutę bywa gorszy od późniejszego kursu. Dlatego Goł Gdańsk szuka w oknie czasowym i porównuje warianty."
+    },
+    {
+      "id": "mapa",
+      "kicker": "03 · Pierwszy widok",
+      "title": "Mapa i wybór celu",
+      "min": 6.2,
+      "transition": "swoop",
+      "text": "Zaczynasz od pełnoekranowej mapy. Start to Twoja lokalizacja, a cel wpisujesz jako nazwę miejsca albo ulicę z OpenStreetMap, lub po prostu klikasz w mapę.",
+      "spoken": "Zaczynasz od pełnoekranowej mapy. Start to Twoja lokalizacja, a cel wpisujesz jako nazwę miejsca albo ulicę z Open Street Map, lub po prostu klikasz w mapę."
+    },
+    {
+      "id": "warianty",
+      "kicker": "04 · Algorytm RAPTOR",
+      "title": "Warianty z przesiadkami",
+      "min": 7.2,
+      "transition": "swoop",
+      "text": "Algorytm RAPTOR szuka połączeń do dwóch przesiadek i zostawia do czterech najlepszych wariantów. Czytelne etykiety i krótkie wyjaśnienie od razu pokazują kompromis.",
+      "spoken": "Algorytm Raptor szuka połączeń do dwóch przesiadek i zostawia do czterech najlepszych wariantów. Czytelne etykiety i krótkie wyjaśnienie od razu pokazują kompromis."
+    },
+    {
+      "id": "kiedy",
+      "kicker": "05 · Rekomendacja wyjścia",
+      "title": "Kiedy wyjść z domu",
+      "min": 5.2,
+      "transition": "swoop",
+      "text": "Jeden baner podpowiada dokładnie, kiedy wyjść z domu, licząc czas dojścia do przystanku po prawdziwych ulicach."
+    },
+    {
+      "id": "zrodla",
+      "kicker": "06 · Przejrzystość danych",
+      "title": "Uczciwe źródła czasu",
+      "min": 6.6,
+      "transition": "swoop",
+      "text": "Każda godzina ma podpisane źródło: rozkład GTFS, czas rzeczywisty, szacunek albo Twoja reguła. Prognoza nigdy nie udaje pomiaru."
+    },
+    {
+      "id": "live",
+      "kicker": "07 · Nakładka live ZTM",
+      "title": "Dane na żywo i tryb awaryjny",
+      "min": 6.8,
+      "transition": "logo",
+      "text": "Dane na żywo śledzą pojazdy na mapie, przesuwają przyjazdy i ostrzegają o zagrożonej przesiadce. Gdy danych brakuje, aplikacja wprost działa tylko na rozkładzie."
+    },
+    {
+      "id": "przez",
+      "kicker": "08 · Trasa A → C → B",
+      "title": "Punkt pośredni „Przez”",
+      "min": 5.8,
+      "transition": "swoop",
+      "text": "Chcesz po drodze wpaść jeszcze w jedno miejsce? Dodaj punkt pośredni Przez, a planer połączy oba etapy z A przez C do B i zapisze całą trasę.",
+      "spoken": "Chcesz po drodze wpaść jeszcze w jedno miejsce? Dodaj punkt pośredni „Przez”, a planer połączy oba etapy z A przez C do B i zapisze całą trasę."
+    },
+    {
+      "id": "ulice",
+      "kicker": "09 · Graf pieszy OSM i kształty GTFS",
+      "title": "Po ulicach, nie po prostej",
+      "min": 6.5,
+      "transition": "iris",
+      "text": "Dojście pieszo liczymy po prawdziwym grafie chodników z OpenStreetMap, a autobusy i tramwaje jadą dokładnie wzdłuż ulic z kształtów GTFS.",
+      "spoken": "Dojście pieszo liczymy po prawdziwym grafie chodników z Open Street Map, a autobusy i tramwaje jadą dokładnie wzdłuż ulic z kształtów GTFS."
+    },
+    {
+      "id": "trasy",
+      "kicker": "10 · Moje trasy i własne reguły",
+      "title": "Wiedza lokalna wygrywa",
+      "min": 10.5,
+      "transition": "logo",
+      "text": "Zapisuj ulubione przejazdy w Moich trasach i dodawaj własne reguły: dolicz dziesięć minut linii stojącej w korku, unikaj wybranej albo ją preferuj."
+    },
+    {
+      "id": "glos",
+      "kicker": "11 · Asystent głosowy AI",
+      "title": "Powiedz, dokąd jedziesz",
+      "min": 7.4,
+      "transition": "glass",
+      "text": "Wolisz mówić? Asystent Gemini rozpoznaje mowę, porównuje kilka miejsc docelowych na raz i proponuje gotowe warianty. Godziny zawsze liczy nasz planer, nie model."
+    },
+    {
+      "id": "pobliskie",
+      "kicker": "12 · Przed wyborem celu",
+      "title": "Przystanki w pobliżu",
+      "min": 5.6,
+      "transition": "swoop",
+      "text": "Zanim wybierzesz cel, panel Przystanki w pobliżu od razu pokazuje, skąd odjedziesz, którą linią i za ile minut, z uwzględnieniem opóźnień na żywo."
+    },
+    {
+      "id": "motywy",
+      "kicker": "13 · Interfejs i dostępność",
+      "title": "Trzy dopracowane style",
+      "min": 5.0,
+      "transition": "swoop",
+      "text": "Domyślny styl Szałwia możesz w każdej chwili przełączyć na ciemny Grafit albo ciepły Krem. Cały interfejs obsługuje klawiaturę i czytniki ekranu."
+    },
+    {
+      "id": "outro",
+      "kicker": "14 · Zbudowane rzetelnie",
+      "title": "GoGdańsk",
+      "min": 4.2,
+      "transition": "logo",
+      "text": "GoGdańsk - wyjdź w najlepszym momencie",
+      "spoken": "Goł Gdańsk, wyjdź w najlepszym momencie."
+    }
+  ]
+}

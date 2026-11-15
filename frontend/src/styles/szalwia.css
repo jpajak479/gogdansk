@@ -1,0 +1,608 @@
+/* Styl „Szałwia”: szałwiowa zieleń, złamana biel i głęboka zieleń */
+
+:root[data-design='szalwia'] {
+  color-scheme: only light;
+
+  --sz-sage: #9caf88;
+  --sz-sage-soft: #e9eee3;
+  --sz-forest: #2e4226;
+  --sz-paper: #f7f5ef;
+  --sz-white: #ffffff;
+  --sz-ink: #182315;
+  --sz-muted: #4a5743;
+  --sz-green-bright: #2b7a48;
+  --sz-green-cta: #1f6338;
+  --sz-green-hover: #174c2a;
+  --sz-bus: #20341a;
+  --sz-tram: #269e58;
+  --sz-tram-border: #197a42;
+  --sz-walk: #4e5851;
+  --sz-border: rgb(46 66 38 / 0.16);
+  --sz-border-strong: rgb(46 66 38 / 0.28);
+
+  --bg: var(--sz-paper);
+  --surface: var(--sz-white);
+  --glass: rgb(247 245 239 / 0.94);
+  --glass-card: var(--sz-sage-soft);
+  --glass-border: rgb(156 175 136 / 0.55);
+  --border: var(--sz-border);
+  --text: var(--sz-ink);
+  --muted: var(--sz-muted);
+  --accent: var(--sz-green-cta);
+  --accent-text: #ffffff;
+  --tram: var(--sz-tram);
+  --bus: var(--sz-bus);
+  --walk: var(--sz-walk);
+  --ok: #255d30;
+  --warn: #925406;
+  --danger: #b82414;
+  --brand-go: var(--sz-green-cta);
+  --brand-city: var(--sz-ink);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-glass: 0 18px 40px rgb(24 35 21 / 0.14), 0 3px 10px rgb(24 35 21 / 0.06);
+  --shadow-soft: 0 4px 12px rgb(24 35 21 / 0.07);
+  --voice-halo-recording: radial-gradient(
+    circle,
+    rgb(244 63 94 / 0.24) 0%,
+    rgb(38 158 88 / 0.16) 44%,
+    transparent 74%
+  );
+  --voice-ring-border: rgb(225 29 72 / 0.46);
+  --voice-ring-bg: radial-gradient(circle, transparent 58%, rgb(244 63 94 / 0.12) 100%);
+  --voice-ring-shadow: 0 0 18px rgb(225 29 72 / 0.22), inset 0 0 10px rgb(244 63 94 / 0.14);
+  --voice-outer-ring-border: rgb(38 158 88 / 0.32);
+  --voice-wing-bg: linear-gradient(180deg, #269e58 0%, #1f6338 52%, #174c2a 100%);
+  --voice-wing-glow: drop-shadow(0 0 6px rgb(31 99 56 / 0.24));
+
+  accent-color: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .app {
+  background: var(--sz-paper);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .map .leaflet-tile-pane {
+  filter: saturate(76%) sepia(8%) brightness(101%) contrast(97%);
+}
+
+html[data-design='szalwia'] .panel-header,
+html[data-design='szalwia'] .app:not(.app--map) .site-header {
+  background: var(--sz-sage);
+  color: var(--sz-ink);
+  padding: 10px 12px;
+  border-bottom: 3px solid var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .app:not(.app--map) .site-header {
+  border-radius: 0 0 14px 14px;
+  margin-bottom: 12px;
+}
+
+html[data-design='szalwia'] .brand {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--sz-ink);
+  min-block-size: 38px;
+}
+
+html[data-design='szalwia'] .brand__mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 6px rgb(24 35 21 / 0.24));
+}
+
+html[data-design='szalwia'] .brand__go {
+  background: var(--sz-green-cta);
+  color: #ffffff;
+}
+
+html[data-design='szalwia'] .brand__city {
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .brand__tagline {
+  color: rgb(24 35 21 / 0.8);
+}
+
+html[data-design='szalwia'] nav {
+  background: rgb(247 245 239 / 0.65);
+  border: 1px solid rgb(24 35 21 / 0.16);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-design='szalwia'] nav a {
+  padding: 4px 12px;
+  min-block-size: 28px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] nav a:hover {
+  background: rgb(247 245 239 / 0.9);
+}
+
+html[data-design='szalwia'] nav a[aria-current='page'] {
+  background: var(--sz-green-cta);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html[data-design='szalwia'] .voice-trigger {
+  border-radius: 999px;
+  background: rgb(247 245 239 / 0.72);
+  border: 1px solid rgb(24 35 21 / 0.18);
+  color: var(--sz-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Przy otwartym asystencie „aktywna karta” przechodzi z Mapa / Moje trasy na mikrofon. */
+html[data-design='szalwia'] .planner--voice nav a[aria-current='page'] {
+  background: transparent;
+  color: var(--sz-ink);
+  box-shadow: none;
+}
+
+html[data-design='szalwia'] .voice-trigger[aria-expanded='true'] {
+  background: var(--sz-green-cta);
+  border-color: var(--sz-green-cta);
+  color: #ffffff;
+}
+
+html[data-design='szalwia'] .voice-trigger:hover:not([aria-expanded='true']) {
+  background: var(--sz-green-cta);
+  border-color: var(--sz-green-cta);
+  color: #ffffff;
+}
+
+/* Nakładka głosowa Szałwia: złamana biel + szałwia + zielony akcent */
+html[data-design='szalwia'] .voice-overlay {
+  background: rgb(247 245 239 / 0.91);
+  color: var(
+    --sz-ink
+  ); /* tekst bez własnej reguły (np. „Usłyszałem”, odpowiedź) dziedziczy ciemny kolor */
+  border-top: 1px solid rgb(156 175 136 / 0.35);
+}
+
+html[data-design='szalwia'] .voice-overlay__title,
+html[data-design='szalwia'] .voice-searching__title,
+html[data-design='szalwia'] .voice__mic-caption,
+html[data-design='szalwia'] .voice__proposal-label,
+html[data-design='szalwia'] .voice__heard-text {
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice__hint,
+html[data-design='szalwia'] .voice__suggestions-label,
+html[data-design='szalwia'] .voice__heard-label,
+html[data-design='szalwia'] .voice__proposal-route,
+html[data-design='szalwia'] .voice__proposal-reason,
+html[data-design='szalwia'] .voice-searching__sub,
+html[data-design='szalwia'] .voice__hint-icon {
+  color: var(--sz-muted);
+}
+
+html[data-design='szalwia'] .voice-overlay__close {
+  border-radius: 999px;
+  background: rgb(156 175 136 / 0.22);
+  border-color: rgb(46 66 38 / 0.22);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice-overlay__close:hover {
+  background: rgb(156 175 136 / 0.42);
+}
+
+html[data-design='szalwia'] .voice__mic-wrap:not(.voice__mic-wrap--recording) .voice__halo {
+  background: radial-gradient(circle, rgb(31 99 56 / 0.26) 0%, transparent 70%);
+}
+
+html[data-design='szalwia'] .voice__mic-wrap:not(.voice__mic-wrap--recording) .voice__wave-ring {
+  border-color: rgb(31 99 56 / 0.3);
+}
+
+html[data-design='szalwia'] .voice__mic {
+  background: linear-gradient(180deg, var(--sz-green-bright) 0%, var(--sz-green-cta) 100%);
+  color: #ffffff;
+  border-top-color: rgb(255 255 255 / 0.38);
+  box-shadow: 0 10px 30px -4px rgb(31 99 56 / 0.38);
+}
+
+html[data-design='szalwia'] .voice__mic:hover:not([aria-pressed='true']) {
+  background: linear-gradient(180deg, #328852 0%, var(--sz-green-hover) 100%);
+  box-shadow: 0 12px 34px -4px rgb(31 99 56 / 0.46);
+}
+
+html[data-design='szalwia'] .voice__mic:focus-visible {
+  outline-color: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .voice__mic[aria-pressed='true'] {
+  background: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+  box-shadow: 0 0 36px -4px rgb(225 29 72 / 0.48);
+}
+
+html[data-design='szalwia'] .voice-overlay__status {
+  background: rgb(24 35 21 / 0.08);
+  border-color: rgb(24 35 21 / 0.16);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice-overlay__dot {
+  background: #be123c;
+  box-shadow: 0 0 8px rgb(190 18 60 / 0.45);
+}
+
+html[data-design='szalwia'] .voice-overlay__timer {
+  color: #9f1239;
+}
+
+html[data-design='szalwia'] .voice__text {
+  background: var(--sz-white);
+  border-color: var(--sz-border-strong);
+}
+
+html[data-design='szalwia'] .voice__text:focus-within {
+  border-color: var(--sz-green-cta);
+  background: var(--sz-white);
+}
+
+html[data-design='szalwia'] .voice__text:has(input:focus-visible) {
+  border-color: var(--sz-green-cta);
+  background: var(--sz-white);
+  box-shadow: 0 0 0 2px rgb(31 99 56 / 0.24);
+}
+
+html[data-design='szalwia'] .voice__text input {
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice__text input::placeholder {
+  color: var(--sz-muted);
+}
+
+html[data-design='szalwia'] .voice-overlay .voice__text .button--ghost:disabled {
+  background: rgb(46 66 38 / 0.1);
+  border-color: transparent;
+  color: var(--sz-muted);
+  opacity: 1;
+}
+
+html[data-design='szalwia'] .voice-overlay .voice__text .button--ghost:not(:disabled) {
+  background: var(--sz-green-cta);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgb(31 99 56 / 0.26);
+}
+
+html[data-design='szalwia'] .voice-overlay .voice__text .button--ghost:hover:not(:disabled) {
+  background: var(--sz-green-hover);
+}
+
+html[data-design='szalwia'] .voice__chip {
+  background: rgb(156 175 136 / 0.22);
+  border-color: rgb(46 66 38 / 0.2);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice__chip:hover:not(:disabled) {
+  background: rgb(156 175 136 / 0.4);
+  border-color: var(--sz-green-cta);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice__chip-icon,
+html[data-design='szalwia'] .voice__chip:hover .voice__chip-icon {
+  color: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .voice-overlay__close:focus-visible,
+html[data-design='szalwia'] .voice__chip:focus-visible,
+html[data-design='szalwia'] .voice__proposal:focus-visible {
+  outline-color: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .voice__proposal {
+  background: var(--sz-white);
+  border-color: var(--sz-border-strong);
+  border-left-color: var(--sz-green-cta);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice__proposal:hover {
+  background: var(--sz-sage-soft);
+  border-color: var(--sz-forest);
+}
+
+html[data-design='szalwia'] .voice-overlay .button--ghost {
+  background: var(--sz-white);
+  border: 1px solid var(--sz-border-strong);
+  color: var(--sz-ink);
+  box-shadow: none;
+}
+
+html[data-design='szalwia'] .voice-overlay .notice {
+  background: var(--sz-white);
+  border-color: var(--sz-border-strong);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .voice-overlay .notice a {
+  color: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .voice__progress {
+  accent-color: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .voice-overlay .notice--error {
+  background: #fdeceb;
+  border-color: #d97a73;
+  color: #6b1611;
+}
+
+html[data-design='szalwia'] .composer__dot--from {
+  background: var(--sz-forest);
+}
+
+html[data-design='szalwia'] .composer__dot--to {
+  background: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .composer .composer__swap {
+  background: var(--sz-forest);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+html[data-design='szalwia'] input[type='text'],
+html[data-design='szalwia'] input[type='datetime-local'],
+html[data-design='szalwia'] input[type='number'],
+html[data-design='szalwia'] input[type='time'],
+html[data-design='szalwia'] select {
+  background: var(--sz-white);
+  color: var(--sz-ink);
+  border-color: var(--sz-border-strong);
+}
+
+html[data-design='szalwia'] .button {
+  background: var(--sz-green-cta);
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgb(31 99 56 / 0.22);
+}
+
+html[data-design='szalwia'] .button:hover:not(:disabled) {
+  background: var(--sz-green-hover);
+}
+
+html[data-design='szalwia'] .button--ghost {
+  background: var(--sz-white);
+  color: var(--sz-ink);
+  border: 1px solid var(--sz-border-strong);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-design='szalwia'] .segmented {
+  background: var(--sz-sage-soft);
+  border: 1px solid var(--sz-border);
+  border-radius: 999px;
+  padding: 3px;
+  backdrop-filter: none;
+}
+
+html[data-design='szalwia'] .segmented__item span {
+  border-radius: 999px;
+  min-block-size: 32px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .segmented__item input:checked + span {
+  background: var(--sz-forest);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html[data-design='szalwia'] .banner {
+  background: var(--sz-sage);
+  color: var(--sz-ink);
+  border: 0;
+  border-left: 5px solid var(--sz-green-cta);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-design='szalwia'] .banner__sub {
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .banner__pill {
+  background: var(--sz-green-cta);
+  color: #ffffff;
+  border: 0;
+  font-weight: 700;
+}
+
+html[data-design='szalwia'] .variant {
+  background: var(--sz-white);
+  border: 1px solid var(--sz-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: none;
+}
+
+html[data-design='szalwia'] .variant--selected {
+  border-color: var(--sz-green-cta);
+  box-shadow:
+    inset 4px 0 0 var(--sz-green-cta),
+    0 6px 18px rgb(31 99 56 / 0.14);
+}
+
+html[data-design='szalwia'] .variant__duration {
+  background: rgb(31 99 56 / 0.12);
+  color: var(--sz-green-cta);
+  font-weight: 800;
+}
+
+html[data-design='szalwia'] .chip {
+  background: var(--sz-sage-soft);
+  border-color: var(--sz-border);
+  color: var(--sz-muted);
+}
+
+html[data-design='szalwia'] .chip--realtime {
+  color: var(--ok);
+  border-color: rgb(37 93 48 / 0.36);
+}
+
+html[data-design='szalwia'] .line--bus {
+  background: var(--sz-bus);
+  color: #ffffff;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+html[data-design='szalwia'] .map-vehicle--bus {
+  background: linear-gradient(135deg, #162612 0%, var(--sz-bus) 100%);
+}
+
+html[data-design='szalwia'] .line--tram {
+  background: var(--sz-tram);
+  color: var(--sz-ink);
+  border: 1px solid var(--sz-tram-border);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+html[data-design='szalwia'] .map-vehicle--tram {
+  background: linear-gradient(135deg, #2fb064 0%, var(--sz-tram) 100%);
+  color: var(--sz-ink);
+  border-color: var(--sz-tram-border);
+}
+
+html[data-design='szalwia'] .map-pin--from {
+  background: var(--sz-forest);
+}
+
+html[data-design='szalwia'] .map-pin--via {
+  background: var(--sz-sage);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .map-pin--to {
+  background: var(--sz-green-cta);
+}
+
+html[data-design='szalwia'] .vehicle-card__metric {
+  background: var(--sz-sage-soft);
+}
+
+html[data-design='szalwia'] .transit-step--walk {
+  background: var(--sz-sage-soft);
+  color: var(--sz-ink);
+  border: 1px solid var(--sz-border-strong);
+}
+
+html[data-design='szalwia'] .fusion-bar__seg--walk {
+  background: repeating-linear-gradient(90deg, var(--sz-walk) 0 4px, transparent 4px 7px);
+  opacity: 0.92;
+}
+
+html[data-design='szalwia'] .fusion-bar__seg--bus {
+  background: var(--sz-bus);
+}
+
+html[data-design='szalwia'] .fusion-bar__seg--tram {
+  background: var(--sz-tram);
+}
+
+html[data-design='szalwia'] .nearby__departure-row:first-child .nearby__countdown {
+  color: var(--sz-green-cta);
+  font-weight: 800;
+}
+
+html[data-design='szalwia'] .design-switcher {
+  background: rgb(247 245 239 / 0.94);
+  border-color: rgb(46 66 38 / 0.24);
+  color: var(--sz-ink);
+}
+
+html[data-design='szalwia'] .design-switcher__btn:hover:not([aria-pressed='true']) {
+  background: rgb(156 175 136 / 0.28);
+}
+
+html[data-design='szalwia'] .design-switcher__btn[aria-pressed='true'] {
+  background: var(--sz-green-cta);
+  color: #ffffff;
+}
+
+html[data-design='szalwia'] .design-switcher__btn:not([aria-pressed='true']) .design-switcher__dot {
+  border-color: rgb(46 66 38 / 0.38);
+}
+
+@media (max-width: 420px) {
+  html[data-design='szalwia'] .panel-header {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 8px 10px;
+  }
+
+  html[data-design='szalwia'] .panel-header .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  html[data-design='szalwia'] .panel-header .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  html[data-design='szalwia'] .panel-header .brand__text {
+    font-size: 0.9rem;
+  }
+
+  html[data-design='szalwia'] .panel-header .brand__tagline {
+    font-size: 0.51rem;
+    letter-spacing: 0.01em;
+  }
+
+  html[data-design='szalwia'] .panel-header nav a {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 760px) {
+  html[data-design='szalwia'] .planner {
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: 396px;
+    border-radius: 16px;
+    background: var(--sz-paper);
+    border: 1px solid var(--sz-border-strong);
+    box-shadow: var(--shadow-glass);
+    overflow: hidden;
+  }
+}

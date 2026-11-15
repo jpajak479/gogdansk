@@ -1,0 +1,786 @@
+/* Elementy wspólne układu oraz zintegrowany panel „Moje trasy” */
+.site-header--embedded {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.site-header--embedded .brand {
+  margin-inline-end: auto;
+  min-inline-size: 0;
+}
+
+.site-header--embedded nav {
+  order: 2;
+  flex-shrink: 0;
+}
+
+.site-header--embedded .voice-trigger {
+  order: 3;
+  flex-shrink: 0;
+}
+
+/* Dopasowanie nagłówka w panelu (392–396 px) i na wąskim ekranie tak, by logo, nawigacja i ikonka mikrofonu mieściły się w jednym wierszu */
+html[data-design] .panel-header {
+  gap: 6px;
+}
+
+html[data-design] .panel-header .brand {
+  gap: 7px;
+}
+
+html[data-design] .panel-header .brand__mark {
+  width: 38px;
+  height: 38px;
+}
+
+html[data-design] .panel-header .brand__text {
+  font-size: 0.98rem;
+}
+
+html[data-design] .panel-header .brand__tagline {
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
+}
+
+html[data-design] .panel-header nav a {
+  padding: 4px 9px;
+  font-size: 0.78rem;
+}
+
+html[data-design] .panel-header .voice-trigger {
+  inline-size: 36px;
+  block-size: 36px;
+}
+
+@media (pointer: coarse) {
+  html[data-design] .panel-header .voice-trigger {
+    inline-size: 40px;
+    block-size: 40px;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+  }
+}
+
+@media (min-width: 760px) {
+  .planner .map-hud--panel {
+    position: static;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    border-top: 1px solid var(--glass-border);
+    border-radius: 0;
+    background: var(--surface);
+    box-shadow: none;
+    backdrop-filter: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .planner .map-hud--panel .map-hud__live {
+    margin-left: auto;
+    font-weight: 700;
+  }
+
+  .planner--collapsed .map-hud--panel {
+    display: none;
+  }
+
+  .map-hud {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .map-hud__item {
+    gap: 7px;
+  }
+
+  .map-hud__swatch {
+    width: 24px;
+    height: 6px;
+  }
+
+  .map-hud__swatch--tram {
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+  }
+
+  .map-hud__swatch--walk {
+    width: 23px;
+    height: 5px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--walk, var(--muted)) 0 5px,
+      transparent 5px 9px
+    );
+  }
+}
+
+.planner__routes-view h1 {
+  font-size: 1.24rem;
+  margin: 0 0 2px;
+}
+
+.planner__routes-view .page-head {
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.planner__routes-view .page-head .button {
+  min-block-size: 36px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+}
+
+.planner__routes-view .panel-back-link {
+  margin: 0 0 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.planner__routes-view .panel-back-link a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.planner__routes-view .panel-back-link a:hover {
+  text-decoration: underline;
+}
+
+.planner__routes-view .route-row {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.planner__routes-view .planner__credit {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.variant__endpoints {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nearby__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nearby__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nearby__subtitle {
+  font-size: 0.76rem;
+}
+
+.mobile-panel-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 6px var(--gap) 0;
+}
+
+.mobile-panel-tabs button {
+  min-block-size: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-panel-tabs button[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+@media (max-width: 759px) {
+  .app--map .site-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .app--map .brand {
+    order: 1;
+  }
+
+  .app--map nav {
+    order: 2;
+    margin-inline-start: auto;
+  }
+}
+
+/* =====================================================================
+   Usprawnienia ergonomii i czytelności dla stylu „Grafit”:
+   1. Zwarty, dwuwierszowy blok „Skąd → Dokąd” bez pudełek w pudełkach
+   2. Jednowierszowa tablica „Przystanki w pobliżu” z kompaktowym nagłówkiem
+   3. Pasek kroków multimodalnych i proporcjonalny pasek etapów podróży
+   ===================================================================== */
+html[data-design] .composer {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: none;
+  padding: 6px 14px;
+  gap: 0 12px;
+  margin-bottom: 8px;
+}
+
+.composer__via-trigger {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.composer__add-via {
+  min-block-size: 30px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.composer__via-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.composer__via-row .field {
+  margin-bottom: 0;
+  padding: 0;
+  border: 0;
+}
+
+.composer__via-remove {
+  min-block-size: 36px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 9px;
+}
+
+html[data-design] .composer__track {
+  padding: 32px 0 24px;
+}
+
+html[data-design] .composer__fields {
+  padding-right: 38px;
+}
+
+html[data-design] .composer__fields > .field:first-child {
+  padding: 6px 0 8px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+html[data-design] .composer__fields > .field:last-child {
+  padding: 8px 0 6px;
+  margin-bottom: 0;
+}
+
+html[data-design] .composer .field__top {
+  margin-bottom: 4px;
+  flex-wrap: nowrap;
+}
+
+html[data-design] .composer .field__label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+html[data-design] .composer .field__locate {
+  min-block-size: 24px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+/* Opis pomocniczy jest widoczny jako placeholder w polu, zachowując aria-describedby w DOM */
+html[data-design] .composer .field__hint:not(.field__hint--warn) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html[data-design] .composer input[type='text'] {
+  min-block-size: 38px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--glass-border);
+  border-radius: 9px;
+  background: var(--glass-card);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+html[data-design] .composer input[type='text']::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0.78;
+}
+
+html[data-design] .composer input[type='text']:focus-visible {
+  background: var(--surface);
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+html[data-design] .composer__swap {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  min-block-size: 32px;
+  border-radius: 999px;
+}
+
+html[data-design] .composer .combobox__list {
+  inset-inline: -8px;
+  margin-top: 8px;
+}
+
+html[data-design] .time-control {
+  margin-bottom: 12px;
+}
+
+html[data-design] .time-control legend {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+/* Jednowierszowa, czytelna tablica „Przystanki w pobliżu” */
+html[data-design] .nearby {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border);
+}
+
+html[data-design] .nearby__head {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+html[data-design] .nearby__head h2 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin: 0;
+  white-space: nowrap;
+}
+
+html[data-design] .nearby__actions {
+  flex-wrap: nowrap;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+html[data-design] .nearby__actions .button--small {
+  min-block-size: 28px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+html[data-design] .nearby__stop {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-design] .nearby__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 0.88rem;
+}
+
+html[data-design] .nearby__distance {
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+html[data-design] .nearby__departure-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 1px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+html[data-design] .nearby__departure-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+html[data-design] .nearby__departure-row .line {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+html[data-design] .nearby__headsign {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html[data-design] .nearby__timing {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+html[data-design] .nearby__departure-row .chip {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html[data-design] .nearby__departure-row .chip--realtime {
+  color: var(--ok);
+}
+
+html[data-design] .nearby__departure-row .chip--realtime::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+html[data-design] .nearby__countdown {
+  font-weight: 800;
+}
+
+html[data-design] .nearby__clock {
+  font-size: 0.74rem;
+}
+
+/* Pasek kroków multimodalnych i proporcjonalny pasek etapów w kartach wariantów */
+.transit-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.variant__sep {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.fusion-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: 5px;
+  margin: 2px 0;
+}
+
+.fusion-bar__seg {
+  height: 100%;
+  min-width: 10px;
+  border-radius: 999px;
+}
+
+/* Przełącznik stylów u góry ekranu */
+.design-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(24 34 50 / 0.9);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  color: #e2e8f0;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.24);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+.design-switcher--floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 650;
+}
+
+.design-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 28px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.design-switcher__btn:hover:not([aria-pressed='true']) {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.design-switcher__btn[aria-pressed='true'] {
+  background: var(--v8-orange, #ea4c15);
+  color: #ffffff;
+}
+
+.design-switcher__btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.design-switcher__dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  forced-color-adjust: none;
+}
+
+.design-switcher__btn[data-variant='v8'] .design-switcher__dot {
+  background: linear-gradient(135deg, #25527a 50%, #ea4c15 50%);
+}
+
+.design-switcher__btn[data-variant='krem'] .design-switcher__dot {
+  background: linear-gradient(135deg, #3b2418 50%, #f2e8da 50%);
+}
+
+.design-switcher__btn[data-variant='szalwia'] .design-switcher__dot {
+  background: linear-gradient(135deg, #9caf88 50%, #1f6338 50%);
+}
+
+@media (pointer: coarse) {
+  .design-switcher__btn {
+    min-block-size: 36px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 759px) {
+  .design-switcher--floating {
+    top: 10px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .design-switcher--floating .design-switcher__btn {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .design-switcher__btn {
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .design-switcher,
+  html[data-design] .design-switcher {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    backdrop-filter: none;
+  }
+
+  .design-switcher__btn,
+  html[data-design] .design-switcher__btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonBorder;
+  }
+
+  .design-switcher__btn[aria-pressed='true'],
+  html[data-design] .design-switcher__btn[aria-pressed='true'] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+}
+
+.video-link {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+}
+
+/* Okno z filmem: kolory z tokenów aktywnego stylu (--surface, --text, --border, --accent). */
+.video-dialog {
+  inline-size: min(92vw, 960px);
+  max-inline-size: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+
+.video-dialog::backdrop {
+  background: rgb(10 14 12 / 0.62);
+}
+
+.video-dialog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-block-end: 1px solid var(--border);
+}
+
+.video-dialog__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.video-dialog__close {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.video-dialog__close:hover,
+.video-dialog__close:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.video-dialog__player {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 76vh;
+  background: #000;
+}
+
+/* Zmieszczenie logo, nawigacji, przycisku filmu i mikrofonu w jednym wierszu panelu (ok. 394 px). */
+html[data-design] .panel-header {
+  gap: 4px;
+  padding-inline: 10px;
+}
+
+html[data-design] .panel-header .brand {
+  gap: 6px;
+}
+
+html[data-design] .panel-header .brand__mark {
+  width: 34px;
+  height: 34px;
+}
+
+html[data-design] .panel-header .brand__text {
+  font-size: 0.92rem;
+}
+
+html[data-design] .panel-header nav a {
+  padding: 4px 7px;
+}

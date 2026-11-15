@@ -1,0 +1,20 @@
+{
+  "name": "gogdansk-video-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "cd ../backend && .venv/bin/python ../video-v2/scripts/extract_gdansk_data.py",
+    "voice": "node --env-file=../.env.local tts.mjs",
+    "voice:list": "node --env-file=../.env.local tts.mjs --list-voices",
+    "stills": "node render.mjs --stills scenes",
+    "render": "node render.mjs",
+    "preview": "node render.mjs --preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.78.0",
+    "@fontsource-variable/inter": "^5.2.6",
+    "puppeteer-core": "^24.0.0",
+    "three": "0.170.0"
+  }
+}

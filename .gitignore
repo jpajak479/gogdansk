@@ -1,0 +1,36 @@
+# Sekrety i konfiguracja lokalna
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+
+# Dane i bazy (budowane skryptem, nie commitowane)
+data/
+*.sqlite
+*.sqlite3
+*.zip
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Edytory i systemowe
+.idea/
+.vscode/
+.DS_Store
+.Rhistory
+# Local secrets written by `elevenlabs onboard`
+/.env.local

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1">
+  <title>GoGdańsk - Wideo (Styl Szałwia)</title>
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="ui"></div>
+
+    <div id="watermark" aria-hidden="true">
+      <img src="/assets/gogdansk-logo.webp" alt="">
+      <span><b>Go</b>Gdańsk</span>
+    </div>
+    <div id="fine">Dane rozkładowe ZTM Gdańsk (16.11.2026) i sieć ulic OSM · dane live poglądowe</div>
+
+    <div id="captionWrap"><div id="caption"></div></div>
+    <div id="progress"><i></i></div>
+
+    <!-- Przejście diagonalne (botaniczne szkło Szałwia) -->
+    <div id="wipe-glass" aria-hidden="true">
+      <div class="wg-back"></div>
+      <div class="wg-front">
+        <div class="wg-mark">
+          <img src="/assets/gogdansk-logo.webp" alt="">
+          <span><b>Go</b>Gdańsk</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Przejście kołowe z centralnym logo GoGdańsk -->
+    <div id="wipe-logo" aria-hidden="true">
+      <div class="wl-veil"></div>
+      <div class="wl-halo">
+        <img src="/assets/gogdansk-logo.webp" alt="">
+        <span class="wl-wordmark"><b>Go</b>Gdańsk</span>
+      </div>
+    </div>
+
+    <!-- Pierścień przejścia irysowego przy głębokich zoomach -->
+    <div id="iris-ring" aria-hidden="true"></div>
+    <div id="fade" aria-hidden="true"></div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

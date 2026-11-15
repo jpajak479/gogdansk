@@ -1,0 +1,423 @@
+/* Wersja 8 „Grafit”: grafitowy nagłówek, pomarańczowy akcent i pasek etapów podróży */
+
+:root[data-design='v8'] {
+  color-scheme: light dark;
+
+  --v8-orange: #ea4c15;
+  --v8-orange-bright: #ff6b35;
+  --v8-charcoal: #182232;
+  --v8-bg-light: #f3f5f8;
+  --v8-bg-dark: #0c121c;
+  --v8-surface-light: #ffffff;
+  --v8-surface-dark: #151e2d;
+  --v8-subtle-light: #f8f9fb;
+  --v8-subtle-dark: #1e293b;
+  --v8-border-light: #dce2ec;
+  --v8-border-dark: #283548;
+  --v8-text-light: #141c2b;
+  --v8-text-dark: #f1f5f9;
+  --v8-muted-light: #526075;
+  --v8-muted-dark: #94a3b8;
+  --v8-bus-light: #25527a;
+  --v8-bus-dark: #3576ad;
+  --v8-tram-light: #ea4c15;
+  --v8-tram-dark: #ff6b35;
+  --v8-ok-light: #0d8a52;
+  --v8-ok-dark: #34d399;
+
+  --bg: var(--v8-bg-light);
+  --surface: var(--v8-surface-light);
+  --glass: var(--v8-surface-light);
+  --glass-card: var(--v8-subtle-light);
+  --glass-border: var(--v8-border-light);
+  --border: var(--v8-border-light);
+  --text: var(--v8-text-light);
+  --muted: var(--v8-muted-light);
+  --accent: var(--v8-orange);
+  --accent-text: #ffffff;
+  --tram: var(--v8-tram-light);
+  --bus: var(--v8-bus-light);
+  --ok: var(--v8-ok-light);
+  --warn: #b45309;
+  --danger: #dc2626;
+  --brand-go: var(--v8-orange-bright);
+  --brand-city: #ffffff;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-glass: 0 16px 38px rgb(20 28 43 / 0.14), 0 3px 10px rgb(20 28 43 / 0.06);
+  --shadow-soft: 0 4px 12px rgb(20 28 43 / 0.07);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--v8-bg-dark);
+    --surface: var(--v8-surface-dark);
+    --glass: var(--v8-surface-dark);
+    --glass-card: var(--v8-subtle-dark);
+    --glass-border: var(--v8-border-dark);
+    --border: var(--v8-border-dark);
+    --text: var(--v8-text-dark);
+    --muted: var(--v8-muted-dark);
+    --accent: var(--v8-orange-bright);
+    --accent-text: #140802;
+    --tram: var(--v8-tram-dark);
+    --bus: var(--v8-bus-dark);
+    --ok: var(--v8-ok-dark);
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --shadow-glass: 0 18px 42px rgb(0 0 0 / 0.54);
+    --shadow-soft: 0 6px 16px rgb(0 0 0 / 0.34);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--v8-bg-light), var(--v8-bg-dark));
+    --surface: light-dark(var(--v8-surface-light), var(--v8-surface-dark));
+    --glass: light-dark(var(--v8-surface-light), var(--v8-surface-dark));
+    --glass-card: light-dark(var(--v8-subtle-light), var(--v8-subtle-dark));
+    --glass-border: light-dark(var(--v8-border-light), var(--v8-border-dark));
+    --border: light-dark(var(--v8-border-light), var(--v8-border-dark));
+    --text: light-dark(var(--v8-text-light), var(--v8-text-dark));
+    --muted: light-dark(var(--v8-muted-light), var(--v8-muted-dark));
+    --accent: light-dark(var(--v8-orange), var(--v8-orange-bright));
+    --accent-text: light-dark(#ffffff, #140802);
+    --tram: light-dark(var(--v8-tram-light), var(--v8-tram-dark));
+    --bus: light-dark(var(--v8-bus-light), var(--v8-bus-dark));
+    --ok: light-dark(var(--v8-ok-light), var(--v8-ok-dark));
+    --warn: light-dark(#b45309, #fbbf24);
+    --danger: light-dark(#dc2626, #f87171);
+  }
+
+  accent-color: var(--accent);
+}
+
+html[data-design='v8'] .app {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-design='v8'] .map .leaflet-tile-pane {
+  filter: saturate(55%) contrast(98%) brightness(102%);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-design='v8'] .map .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(185deg) saturate(48%) brightness(88%) contrast(92%);
+  }
+}
+
+/* Grafitowo-pomarańczowy nagłówek w stylu „Grafit” */
+html[data-design='v8'] .panel-header,
+html[data-design='v8'] .app:not(.app--map) .site-header {
+  background: var(--v8-charcoal);
+  color: #ffffff;
+  padding: 10px 12px;
+  border-bottom: 3px solid var(--v8-orange);
+}
+
+html[data-design='v8'] .app:not(.app--map) .site-header {
+  border-radius: 0 0 14px 14px;
+  margin-bottom: 12px;
+}
+
+html[data-design='v8'] .brand {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: #ffffff;
+  min-block-size: 38px;
+}
+
+html[data-design='v8'] .brand__mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 7px rgb(0 0 0 / 0.34));
+}
+
+html[data-design='v8'] .brand__go {
+  background: var(--v8-orange);
+  color: #ffffff;
+}
+
+html[data-design='v8'] .brand__city {
+  color: #ffffff;
+}
+
+html[data-design='v8'] .brand__tagline {
+  color: rgb(255 255 255 / 0.78);
+}
+
+html[data-design='v8'] nav {
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-design='v8'] nav a {
+  padding: 4px 12px;
+  min-block-size: 28px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  color: #e2e8f0;
+}
+
+html[data-design='v8'] nav a[aria-current='page'] {
+  background: var(--v8-orange);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html[data-design='v8'] .voice-trigger {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  color: #e2e8f0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Przy otwartym asystencie „aktywna karta” przechodzi z Mapa / Moje trasy na mikrofon. */
+html[data-design='v8'] .planner--voice nav a[aria-current='page'] {
+  background: transparent;
+  color: #e2e8f0;
+  box-shadow: none;
+}
+
+html[data-design='v8'] .voice-trigger[aria-expanded='true'] {
+  background: var(--v8-orange);
+  border-color: var(--v8-orange);
+  color: #ffffff;
+}
+
+html[data-design='v8'] .voice-trigger:hover:not([aria-expanded='true']) {
+  background: var(--v8-orange);
+  border-color: var(--v8-orange);
+  color: #ffffff;
+}
+
+html[data-design='v8'] .voice-overlay__close {
+  border-radius: 999px;
+}
+
+html[data-design='v8'] .voice-overlay .button--ghost {
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html[data-design='v8'] .voice-overlay .button--ghost:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+html[data-design='v8'] .voice-overlay .voice__text .button--ghost:disabled {
+  background: rgb(255 255 255 / 0.06);
+  border-color: transparent;
+  color: #64748b;
+  opacity: 1;
+}
+
+html[data-design='v8'] .voice-overlay .voice__text .button--ghost:not(:disabled) {
+  background: #ea580c;
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgb(234 88 12 / 0.25);
+}
+
+html[data-design='v8'] .voice-overlay .voice__text .button--ghost:hover:not(:disabled) {
+  background: #f97316;
+  border-color: transparent;
+}
+
+html[data-design='v8'] .composer__dot--from {
+  background: var(--bus);
+}
+
+html[data-design='v8'] .composer__dot--to {
+  background: var(--v8-orange);
+}
+
+html[data-design='v8'] .composer .composer__swap {
+  background: var(--v8-charcoal);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+html[data-design='v8'] .button {
+  background: var(--v8-orange);
+  color: #ffffff;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgb(234 76 21 / 0.22);
+}
+
+html[data-design='v8'] .button--ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-design='v8'] .segmented {
+  background: var(--glass-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  backdrop-filter: none;
+}
+
+html[data-design='v8'] .segmented__item span {
+  border-radius: 999px;
+  min-block-size: 32px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+html[data-design='v8'] .segmented__item input:checked + span {
+  background: var(--v8-charcoal);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-design='v8'] .segmented__item input:checked + span {
+    background: var(--v8-orange);
+    color: #ffffff;
+  }
+}
+
+html[data-design='v8'] .banner {
+  background: var(--v8-charcoal);
+  color: #ffffff;
+  border: 0;
+  border-left: 5px solid var(--v8-orange);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-design='v8'] .banner__pill {
+  background: var(--v8-orange);
+  color: #ffffff;
+  border: 0;
+  font-weight: 700;
+}
+
+html[data-design='v8'] .variant {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: none;
+}
+
+html[data-design='v8'] .variant--selected {
+  border-color: var(--v8-orange);
+  box-shadow:
+    inset 4px 0 0 var(--v8-orange),
+    0 6px 18px rgb(234 76 21 / 0.14);
+}
+
+html[data-design='v8'] .variant__duration {
+  background: rgb(234 76 21 / 0.12);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+html[data-design='v8'] .line--bus {
+  background: var(--bus);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+html[data-design='v8'] .map-vehicle--bus {
+  background: linear-gradient(135deg, #1b3d5c 0%, var(--bus) 100%);
+}
+
+html[data-design='v8'] .line--tram {
+  background: var(--v8-orange);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+html[data-design='v8'] .transit-step--walk {
+  background: var(--glass-card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* Proporcjonalny pasek etapów podróży (pieszo / autobus / tramwaj) */
+html[data-design='v8'] .fusion-bar__seg--walk {
+  background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 7px);
+  opacity: 0.65;
+}
+
+html[data-design='v8'] .fusion-bar__seg--bus {
+  background: var(--bus);
+}
+
+html[data-design='v8'] .fusion-bar__seg--tram {
+  background: var(--v8-orange);
+}
+
+/* Wyróżnienie najbliższego odjazdu w tablicy przystanków w stylu „Grafit” */
+html[data-design='v8'] .nearby__departure-row:first-child .nearby__countdown {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+@media (max-width: 420px) {
+  html[data-design='v8'] .panel-header {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 8px 10px;
+  }
+
+  html[data-design='v8'] .panel-header .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  html[data-design='v8'] .panel-header .brand__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  html[data-design='v8'] .panel-header .brand__text {
+    font-size: 0.9rem;
+  }
+
+  html[data-design='v8'] .panel-header .brand__tagline {
+    font-size: 0.51rem;
+    letter-spacing: 0.01em;
+  }
+
+  html[data-design='v8'] .panel-header nav a {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 760px) {
+  html[data-design='v8'] .planner {
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: 396px;
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-glass);
+    overflow: hidden;
+  }
+}

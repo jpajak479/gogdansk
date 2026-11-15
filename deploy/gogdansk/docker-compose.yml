@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    container_name: gogdansk_app
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      CORS_ORIGINS: https://jpvibes.pl
+      LIVE_DATA: "1"
+      GEMINI_BACKEND: vertex
+      GEMINI_AUTH: service_account
+      GEMINI_MODEL: gemini-3-flash-preview
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}  # z pliku .env obok compose (poza repozytorium)
+    volumes:
+      - gogdansk_user:/userdata
+      - ./secrets:/secrets:ro  # klucz konta usługi (sa-key.json, 0600, właściciel 65534); usunąć po pokazie
+    ports:
+      - "127.0.0.1:3004:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+volumes:
+  gogdansk_user:

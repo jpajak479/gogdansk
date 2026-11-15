@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make *)",
+      "Bash(backend/.venv/bin/pytest *)",
+      "Bash(backend/.venv/bin/ruff *)",
+      "Bash(backend/.venv/bin/mypy *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npx -y modern-web-guidance@latest *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./backend/.env)",
+      "Read(./backend/.env.local)",
+      "Read(./frontend/.env)",
+      "Read(./frontend/.env.local)",
+      "Bash(git push *)",
+      "Bash(git commit *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": ".claude/hooks/format.sh" }]
+      }
+    ]
+  }
+}
