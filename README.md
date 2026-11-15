@@ -23,7 +23,7 @@ późniejszego, więc aplikacja szuka w oknie czasowym i potrafi powiedzieć „
 - **Źródło każdego czasu** (`scheduled` / `realtime` / `estimated` / `user_rule`): prognoza nigdy nie udaje pomiaru, a dojście pieszo jest zawsze szacunkiem.
 - **Asystent głosowy AI** (Gemini): „jestem pod Galerią Bałtycką, chcę nad morze” → 1–4 propozycje tras. Godziny liczy
   planer, nie model; agent ma narzędzia tylko do odczytu ([ADR 0007](docs/adr/0007-asystent-glosowy.md)).
-- Trzy style wyglądu (Szałwia, Grafit, Krem), jasny/ciemny motyw, obsługa klawiatury.
+- Trzy style wyglądu (Szałwia, Grafit, Krem).
 
 ## Uruchomienie krok po kroku
 **Wymagania:** Linux/macOS, `git`, `make`, Python ≥ 3.12, Node.js 22.22+ (albo 24.15+) z npm. Potrzebny internet (dane ZTM, pakiety).
