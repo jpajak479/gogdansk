@@ -6,7 +6,7 @@ późniejszego, więc aplikacja szuka w oknie czasowym i potrafi powiedzieć „
 
 - **Wersja online:** https://jpvibes.pl/gogdansk/ (tam działa też asystent głosowy AI)
 - **Wideo z prezentacją (ok. 2 min):** [pełna jakość 1080p](https://jpvibes.pl/gogdansk/film/gogdansk.mp4) (też przycisk „Film” w aplikacji) lub [kopia w repozytorium](docs/demo.mp4)
-- Zadanie rekrutacyjne na staż (Xelerit). Autor: Jan Pająk.
+- Projekt osobisty. Autor: Jan Pająk.
 
 > **Asystent głosowy AI nie zadziała po uruchomieniu lokalnym**, bo wymaga własnego klucza Google (Gemini), którego nie
 > ma w repozytorium. Po kliknięciu nagrywania aplikacja wyświetli komunikat z zaproszeniem na wersję online; reszta

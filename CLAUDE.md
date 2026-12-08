@@ -1,8 +1,8 @@
 # GoGdańsk — instrukcje dla agenta
 
 Planer podróży komunikacją miejską ZTM Gdańsk: wybierasz skąd–dokąd, aplikacja pokazuje kilka wariantów
-(także z przesiadkami), podpowiada, kiedy wyjść, i pozwala zapisać „Moje trasy”. Projekt jest zadaniem
-rekrutacyjnym (MVP), więc liczy się jakość, czytelność i uczciwy opis ograniczeń, nie liczba funkcji.
+(także z przesiadkami), podpowiada, kiedy wyjść, i pozwala zapisać „Moje trasy”. Projekt jest osobistym
+projektem portfolio (MVP), więc liczy się jakość, czytelność i uczciwy opis ograniczeń, nie liczba funkcji.
 
 Plan i decyzje: `docs/PLAN.md`, `docs/ODPOWIEDZ_NA_UWAGI.md`. Dziennik użycia AI: `docs/DZIENNIK_PRACY.md`.
 
@@ -53,4 +53,4 @@ P2: mapa, druga przesiadka w UI, model AI.
 - **Frontend:** mapa na pełnym ekranie (Leaflet) z panelem „Mapa” ↔ „Moje trasy”, trzy style (`szalwia` domyślny, `v8` „Grafit”, `krem`; `frontend/src/lib/designVariants.ts`, `frontend/src/styles/`), asystent głosowy (`VoiceAssistant.tsx`; bez klucza pokazuje zaproszenie na wersję online), przycisk z filmem (`BrandBar.tsx`, okno `<dialog>` z odtwarzaczem).
 - **Jakość:** `make check` zielony: backend 1071 testów (pokrycie 99,7%, próg 90%), frontend 224. Jeden test `pages.test.tsx › RoutesPage` bywa niestabilny w pełnym przebiegu.
 - **Wideo demo:** generator w `video-v2/` (three.js, render klatka po klatce, ffmpeg; lektor ElevenLabs), opis w `video-v2/README.md`. Gotowy film: `docs/demo.mp4`.
-- **Wersja online:** https://jpvibes.pl/gogdansk/ (wdrożenie w jednym kontenerze, opis: `deploy/gogdansk/README.md`). Rozkład GTFS jest ważny ok. dwóch tygodni; po wygaśnięciu `make data data-shapes data-walk` i ponowne wgranie `data/`.
+- **Wersja online:** https://jpvibes.pl/gogdansk/ (wdrożenie w jednym kontenerze, opis: `deploy/gogdansk/README.md`). Rozkład GTFS jest ważny ok. dwóch tygodni; na VPS odświeża go `gogdansk-refresh.timer`, lokalnie `make data data-shapes data-walk`. Asystent AI na VPS wyłączony od 2026-12-08.

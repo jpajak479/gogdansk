@@ -9,12 +9,16 @@ services:
     environment:
       CORS_ORIGINS: https://jpvibes.pl
       LIVE_DATA: "1"
+      # świeży rozkład z gogdansk-refresh.timer (obraz ma tylko zrzut z dnia budowy)
+      TIMETABLE_DB_PATH: /app/data-live/timetable.sqlite
+      SHAPES_DB_PATH: /app/data-live/shapes.sqlite
       GEMINI_BACKEND: vertex
       GEMINI_AUTH: service_account
       GEMINI_MODEL: gemini-3-flash-preview
       GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}  # z pliku .env obok compose (poza repozytorium)
     volumes:
       - gogdansk_user:/userdata
+      - ./data-live:/app/data-live:ro
       - ./secrets:/secrets:ro  # klucz konta usługi (sa-key.json, 0600, właściciel 65534); usunąć po pokazie
     ports:
       - "127.0.0.1:3004:8000"
