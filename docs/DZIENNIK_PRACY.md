@@ -29,7 +29,7 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 **Przegląd uwag do planu (wieczór)**
 - Jan dostał dokument z uwagami do planu. AI przeczytało go i oceniło punkt po punkcie; wnioski wdrożone w `docs/PLAN.md` (sekcja 9) i opisane w `docs/ODPOWIEDZ_NA_UWAGI.md` (gotowa wiadomość, tabela decyzji, odpowiedzi na pytania A–G).
 - Przyjęto: zawężenie zakresu do P0/P1/P2, uczciwe nazewnictwo algorytmu (podstawowy RAPTOR w oknie czasowym, nie wersja zakresowa), rozróżnienie źródeł czasu (`scheduled/realtime/estimated/user_rule`), uproszczenie narzędzi agentowych, test algorytmu z oraklem siłowym.
-- Odrzucono lub zmieniono: wysyłanie ~30 pytań do organizatorów (większość ma odpowiedź w zadaniu, krótki termin); „najbliższe przystanki” zostają w P1 (wymaganie użytkownika), nie P2; próg pokrycia 90% zostaje dla backendu (frontend bez bramki).
+- Odrzucono lub zmieniono: „najbliższe przystanki” zostają w P1 (wymaganie użytkownika), nie P2; próg pokrycia 90% zostaje dla backendu (frontend bez bramki).
 - Weryfikacja na danych (nie z pamięci): po restarcie systemu katalog tymczasowy został wyczyszczony, więc GTFS pobrano ponownie (ten sam plik, 25 819 865 B). Test powiązania odjazdów live z kursami GTFS dla przystanku 116: API zwraca czasy w UTC; pierwsze, naiwne dopasowanie (godzina UTC jako lokalna) wskazało zły kurs; poprawne dopasowanie wymaga przeliczenia na czas Warszawy i zgadza się z godziną przejazdu w `stop_times`. Wniosek: dopasowanie live↔GTFS wykonalne, ale wymaga testu jednostkowego strefy czasowej. Zasada na przyszłość: nie ufać etykietom stref czasowych w API bez sprawdzenia na przykładzie.
 
 ## 2026-11-13 (wieczór) — Krok 0: szkielet repozytorium
@@ -377,7 +377,7 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 ## 2026-11-14 — asystent na VPS: logowanie kluczem konta usługi (bez gcloud)
 
 - **Co zrobiono:** dodano tryb `GEMINI_AUTH=service_account` (`backend/app/clients/service_account.py`): asercja JWT RS256 podpisana przez `openssl`, wymiana na token dostępu, odnawianie 5 min przed wygaśnięciem; konfiguracja `GOOGLE_APPLICATION_CREDENTIALS`. Konto usługi `gogdansk-asystent` dostało rolę `roles/aiplatform.user` w projekcie.
-- **Decyzja i powód:** tryb `gcloud` nie zadziała na VPS (brak `gcloud` i zalogowanego użytkownika), a asystent ma działać u rekrutera, nie tylko lokalnie. Klucz konta usługi + `openssl` zamiast biblioteki `google-auth`, żeby nie dodawać zależności.
+- **Decyzja i powód:** tryb `gcloud` nie zadziała na VPS (brak `gcloud` i zalogowanego użytkownika), a asystent ma działać na serwerze, nie tylko lokalnie. Klucz konta usługi + `openssl` zamiast biblioteki `google-auth`, żeby nie dodawać zależności.
 - **Weryfikacja:** 10 nowych testów (backend 982): asercja, **prawdziwy podpis RSA zweryfikowany przez `openssl`**, odnawianie tokenu, błędy bez wycieku sekretów, konfiguracja. Nie sprawdzono jeszcze na żywo z prawdziwym kluczem ani na VPS.
 - **Dalsze kroki (zrobione):** organizacja blokowała klucze kont usług (`iam.disableServiceAccountKeyCreation`), więc wyłączono tę zasadę tylko dla jednego projektu (`gcloud org-policies set-policy`, `enforce: false`); po kilku minutach propagacji użytkownik sam utworzył klucz (plik poza repozytorium, 0600).
 - **Weryfikacja na żywo (tryb `service_account`, bez gcloud):** „z Dworca Głównego do Brzeźna przez Wrzeszcz” → propozycja z przesiadką we Wrzeszczu (linie 2 i 5, 42 min), ~15 s.
@@ -679,3 +679,9 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 
 - **Co zrobiono:** `frontend/src/styles/{szalwia,krem,grafit}.css`: przy otwartym asystencie (`.planner--voice`) linki „Mapa” / „Moje trasy” tracą wyróżnienie aktywnej karty, a przycisk mikrofonu (`.voice-trigger[aria-expanded='true']`) dostaje je (zieleń CTA w Szałwii, krem w Kremie, pomarańcz w Grafitowym).
 - **Sprawdzono:** w przeglądarce (dev) we wszystkich trzech stylach po otwarciu nakładki; `make check` zielony. Wdrożono na VPS (tylko `frontend-dist`).
+
+## 2026-12-08 — nowy opis projektu (PL i EN)
+- **Co:** `README.md` przebudowany, dodany `README.en.md` z przełącznikiem języka i zrzutem ekranu `docs/screenshot.jpg`; plan roboczy i notatki z jego przeglądu wyłączone z repozytorium.
+- **Narzędzie:** Claude Code.
+- **Decyzja i powód:** opis pokazuje aplikację jako projekt własny; asystenta głosowego w opisie nie ma, bo na serwerze jest wyłączony (kod zostaje).
+- **Sprawdzono:** `curl .../api/v1/assistant` zwraca `enabled: false`; linki z README wskazują na istniejące pliki.

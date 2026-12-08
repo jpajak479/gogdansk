@@ -34,3 +34,7 @@ coverage/
 .Rhistory
 # Local secrets written by `elevenlabs onboard`
 /.env.local
+
+# Prywatne notatki planistyczne (tylko lokalnie)
+docs/PLAN.md
+docs/ODPOWIEDZ_NA_UWAGI.md

@@ -4,7 +4,7 @@ Status: przyjęty (2026-11-13)
 
 ## Kontekst
 ZTM Gdańsk publikuje pełny rozkład w formacie GTFS (ok. 26 MB ZIP, 2,3 mln czasów przejazdu, ważny ok. 2 tygodnie).
-Wyszukiwarka połączeń potrzebuje szybkiego dostępu do całego rozkładu naraz. Zadanie dopuszcza SQLite lub bazę w pamięci.
+Wyszukiwarka połączeń potrzebuje szybkiego dostępu do całego rozkładu naraz. W grę wchodzi SQLite albo baza w pamięci.
 
 ## Decyzja
 Skrypt `make data` pobiera paczkę, czyta ją strumieniowo i buduje jeden plik `backend/data/timetable.sqlite`

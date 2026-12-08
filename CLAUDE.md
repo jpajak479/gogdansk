@@ -4,7 +4,7 @@ Planer podróży komunikacją miejską ZTM Gdańsk: wybierasz skąd–dokąd, ap
 (także z przesiadkami), podpowiada, kiedy wyjść, i pozwala zapisać „Moje trasy”. Projekt jest osobistym
 projektem portfolio (MVP), więc liczy się jakość, czytelność i uczciwy opis ograniczeń, nie liczba funkcji.
 
-Plan i decyzje: `docs/PLAN.md`, `docs/ODPOWIEDZ_NA_UWAGI.md`. Dziennik użycia AI: `docs/DZIENNIK_PRACY.md`.
+Decyzje: `docs/adr/`. Dziennik użycia AI: `docs/DZIENNIK_PRACY.md`. Opis dla użytkowników: `README.md` (polski) i `README.en.md` (angielski), zmieniać oba.
 
 ## Struktura
 - `backend/` — FastAPI, SQLite, Python ≥ 3.12. Warstwy: `app/api` (routery) → `app/services` (logika) →
