@@ -1,4 +1,4 @@
-# Wdrożenie GoGdańsk na VPS (jpvibes.pl/gogdansk)
+# Wdrożenie GoGdańsk na VPS
 
 Jeden kontener (`gogdansk_app`): API FastAPI + zbudowany frontend (`FRONTEND_DIST`), nasłuch `127.0.0.1:3004`, nginx
 serwuje go pod `/gogdansk/` i usuwa prefiks (`proxy_pass http://127.0.0.1:3004/;`). Dane użytkownika (`app.sqlite`) leżą

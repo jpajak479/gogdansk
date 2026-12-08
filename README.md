@@ -6,7 +6,7 @@ Planer podróży komunikacją miejską w Gdańsku (autobusy i tramwaje ZTM). Zam
 kilka wariantów przejazdu, także z przesiadkami, i podpowiada, **kiedy wyjść**: odjazd „za minutę” bywa gorszy od
 późniejszego, więc aplikacja potrafi powiedzieć „wyjdź 12 minut później, dojedziesz o tej samej porze”.
 
-**[Otwórz aplikację](https://jpvibes.pl/gogdansk/)** · [Film (ok. 2 min)](https://jpvibes.pl/gogdansk/film/gogdansk.mp4)
+**[Działająca wersja](https://jpvibes.pl/gogdansk/)** · [Prezentacja wideo (ok. 2 min)](https://jpvibes.pl/gogdansk/film/gogdansk.mp4)
 
 ![Mapa i planer GoGdańsk](docs/screenshot.jpg)
 
