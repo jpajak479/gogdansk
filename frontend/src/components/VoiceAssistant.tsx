@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import brandMarkUrl from '../assets/gogdansk-logo.webp'
-import { DEMO_URL, useVoiceAssistant } from '../hooks/useVoiceAssistant'
+import { useVoiceAssistant } from '../hooks/useVoiceAssistant'
 import type { UseVoiceAssistantOptions, VoiceAssistantController } from '../hooks/useVoiceAssistant'
 import { proposalSummary } from '../lib/assistant'
 import { placesText } from '../lib/routeText'
@@ -381,13 +381,9 @@ export function VoicePanel({ assistant }: { assistant: VoiceAssistantController 
               {notice && (
                 <div className="notice" role="status">
                   <p>{notice}</p>
-                  {disabled && (
+                  {disabled && status?.demo_url && (
                     <p>
-                      <a
-                        href={status?.demo_url ?? DEMO_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <a href={status.demo_url} target="_blank" rel="noopener noreferrer">
                         Wypróbuj asystenta w wersji online
                       </a>
                     </p>

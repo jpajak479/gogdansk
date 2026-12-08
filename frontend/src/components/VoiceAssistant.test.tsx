@@ -268,9 +268,10 @@ describe('VoiceAssistant', () => {
     await userEvent.type(screen.getByLabelText('Napisz do asystenta'), 'na dworzec')
     await userEvent.click(screen.getByRole('button', { name: 'Zapytaj' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Brak klucza GEMINI_API_KEY')
+    // bez demo_url z serwera nie obiecujemy działającej wersji gdzie indziej
     expect(
-      screen.getByRole('link', { name: 'Wypróbuj asystenta w wersji online' }),
-    ).toHaveAttribute('href', 'https://jpvibes.pl/gogdansk/')
+      screen.queryByRole('link', { name: 'Wypróbuj asystenta w wersji online' }),
+    ).not.toBeInTheDocument()
   })
 
   it('shows a server error as an alert', async () => {
@@ -458,10 +459,11 @@ describe('VoiceAssistant', () => {
     await openOverlay()
     await userEvent.click(screen.getByRole('button', { name: 'Mów do asystenta' }))
     expect(screen.getByRole('status')).toHaveTextContent('service_account')
-    expect(screen.getByRole('status')).toHaveTextContent('jpvibes.pl/gogdansk')
+    expect(screen.getByRole('status')).toHaveTextContent('jest w tej wersji wyłączony')
+    expect(screen.getByRole('status')).not.toHaveTextContent('jpvibes')
     expect(
-      screen.getByRole('link', { name: 'Wypróbuj asystenta w wersji online' }),
-    ).toHaveAttribute('href', 'https://jpvibes.pl/gogdansk/')
+      screen.queryByRole('link', { name: 'Wypróbuj asystenta w wersji online' }),
+    ).not.toBeInTheDocument()
     unmount()
 
     mockRoutes({

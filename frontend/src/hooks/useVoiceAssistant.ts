@@ -10,9 +10,8 @@ import type {
 import { recordingSupported, useVoiceRecorder } from './useVoiceRecorder'
 import { recordingToWavBase64 } from '../lib/wav'
 
-export const DEMO_URL = 'https://jpvibes.pl/gogdansk/'
 export const DISABLED_FALLBACK =
-  'Asystent głosowy nie działa w tej wersji: wymaga własnego klucza Google, którego nie ma w repozytorium. Zapraszamy na jpvibes.pl/gogdansk, gdzie jest wdrożony i włączony. Aby uruchomić go lokalnie, ustaw w backend/.env klucz GEMINI_API_KEY albo tryb Vertex AI (GEMINI_AUTH=gcloud lub service_account, GOOGLE_CLOUD_PROJECT); wzór w backend/.env.example, potem uruchom API ponownie.'
+  'Asystent głosowy jest w tej wersji wyłączony. Trasę zaplanujesz w formularzu „Skąd” i „Dokąd”. We własnej instalacji włączysz go, ustawiając w backend/.env klucz GEMINI_API_KEY albo tryb Vertex AI (GEMINI_AUTH=gcloud lub service_account, GOOGLE_CLOUD_PROJECT); wzór w backend/.env.example.'
 export const UNSUPPORTED_AUDIO =
   'Ta przeglądarka nie nagrywa dźwięku. Wpisz, dokąd chcesz jechać, w polu poniżej.'
 

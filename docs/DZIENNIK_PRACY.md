@@ -685,3 +685,9 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 - **Narzędzie:** Claude Code.
 - **Decyzja i powód:** opis pokazuje aplikację jako projekt własny; asystenta głosowego w opisie nie ma, bo na serwerze jest wyłączony (kod zostaje).
 - **Sprawdzono:** `curl .../api/v1/assistant` zwraca `enabled: false`; linki z README wskazują na istniejące pliki.
+
+## 2026-12-08 — komunikat przy wyłączonym asystencie głosowym
+- **Co:** komunikat nie zapowiada już działającego asystenta na serwerze demo; link do dema pojawia się tylko, gdy serwer poda `demo_url` (`ASSISTANT_DEMO_URL`); w `backend/.env.example` zmienna zakomentowana.
+- **Narzędzie:** Claude Code.
+- **Decyzja i powód:** na serwerze demo asystent jest wyłączony, więc stały link wprowadzał w błąd.
+- **Sprawdzono:** `make check` zielony (backend 1071, frontend 224). Nie wdrożone na serwer.
