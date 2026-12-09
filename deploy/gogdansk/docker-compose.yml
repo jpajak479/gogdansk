@@ -7,7 +7,7 @@ services:
     tmpfs:
       - /tmp
     environment:
-      CORS_ORIGINS: https://jpvibes.pl
+      CORS_ORIGINS: https://jpajak479.pl
       LIVE_DATA: "1"
       # świeży rozkład z gogdansk-refresh.timer (obraz ma tylko zrzut z dnia budowy)
       TIMETABLE_DB_PATH: /app/data-live/timetable.sqlite

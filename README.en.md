@@ -6,7 +6,7 @@ A journey planner for public transport in Gdańsk, Poland (ZTM buses and trams).
 it shows several ways to get there, transfers included, and tells you **when to leave**: the vehicle leaving "in one
 minute" can be worse than a later one, so the app can say "leave 12 minutes later and arrive at the same time".
 
-**[Live version](https://jpvibes.pl/gogdansk/)** · [Video presentation, in Polish (about 2 min)](https://jpvibes.pl/gogdansk/film/gogdansk.mp4)
+**[Live version](https://jpajak479.pl/gogdansk/)** · [Video presentation, in Polish (about 2 min)](https://jpajak479.pl/gogdansk/film/gogdansk.mp4)
 
 The user interface is in Polish.
 

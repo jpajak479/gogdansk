@@ -159,7 +159,7 @@ test('sceny i szablon HTML spełniają wymagania końcówki, legendy i nakładki
   const scenesSrc = readFileSync(new URL('../src/scenes.js', import.meta.url), 'utf8')
   const indexHtml = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8')
   assert.ok(scenesSrc.includes('github.com/jpajak479/gogdansk'))
-  assert.equal(scenesSrc.includes('jpvibes.pl/gogdansk'), false)
+  assert.equal(scenesSrc.includes('jpajak479.pl/gogdansk'), false)
   assert.equal(scenesSrc.includes('realtime · na żywo'), false)
   assert.equal(scenesSrc.includes('estimated · szacunek'), false)
   assert.ok(indexHtml.includes('id="wipe-logo"'))

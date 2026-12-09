@@ -460,7 +460,7 @@ describe('VoiceAssistant', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Mów do asystenta' }))
     expect(screen.getByRole('status')).toHaveTextContent('service_account')
     expect(screen.getByRole('status')).toHaveTextContent('jest w tej wersji wyłączony')
-    expect(screen.getByRole('status')).not.toHaveTextContent('jpvibes')
+    expect(screen.getByRole('status')).not.toHaveTextContent('jpajak479')
     expect(
       screen.queryByRole('link', { name: 'Wypróbuj asystenta w wersji online' }),
     ).not.toBeInTheDocument()

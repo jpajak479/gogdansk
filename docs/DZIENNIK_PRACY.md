@@ -528,7 +528,7 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 - **Ocena na próbie budynków** (pobrane z Overpass jednorazowo do katalogu tymczasowego, nie do repozytorium): 84% dojść z głębi osiedli, 10% tras z > 50 m cudzych ścieżek, 0 krótszych niż linia prosta (liczby w ADR 0008).
 - **Sprawdzono ręcznie:** w przeglądarce trasa Dworzec Główny → GPZ Politechnika: linia 199 i dojście pieszo idą po ulicach i ścieżkach.
 
-## 2026-11-14 — wdrożenie na VPS (jpvibes.pl/gogdansk)
+## 2026-11-14 — wdrożenie na VPS (jpajak479.pl/gogdansk)
 
 - **Co zrobiono:** `FRONTEND_DIST` w `app/config.py` i `app/main.py` (API serwuje zbudowany frontend, test w `tests/test_walker.py`); `deploy/gogdansk/{Dockerfile,docker-compose.yml,README.md}`; na serwerze `/opt/apps/gogdansk` (kontener `gogdansk_app`, `127.0.0.1:3004`, limit 512M, `read_only`, użytkownik 65534), dane: `timetable`, `walk`, `shapes` (.sqlite, 140 MB); nginx: `location = /gogdansk` i `location ^~ /gogdansk/` w `sites-available/default` (po `nginx -t`, z kopią pliku).
 - **Decyzje i powód:** jeden kontener z API i frontendem (bez drugiego serwera i CORS), frontend budowany lokalnie (RAM serwera); asystent AI wyłączony, bo nie ma klucza konta usługi (tworzy go Jan); inne aplikacje bez zmian.
@@ -538,7 +538,7 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 
 - **Co zrobiono:** na serwerze klucz konta usługi (`/opt/apps/gogdansk/secrets/sa-key.json`, 0600, właściciel 65534) i `GOOGLE_CLOUD_PROJECT` w `.env`; `deploy/gogdansk/{Dockerfile,docker-compose.yml}`: `openssl` w obrazie (podpis asercji), zmienne Gemini/Vertex, montowanie `/secrets` tylko do odczytu; nginx `client_max_body_size 2m` dla `/gogdansk/` (nagranie WAV w base64).
 - **Powód:** po wdrożeniu asystent zwracał 503 `assistant_disabled` (brak konfiguracji); obraz `python:slim` nie ma `openssl`, a klient konta usługi go wymaga.
-- **Sprawdzono:** zapytanie tekstowe do `https://jpvibes.pl/gogdansk/api/v1/assistant` zwraca propozycję trasy (HTTP 200). Nagrania z mikrofonu nie testowałem (wymaga przeglądarki z mikrofonem).
+- **Sprawdzono:** zapytanie tekstowe do `https://jpajak479.pl/gogdansk/api/v1/assistant` zwraca propozycję trasy (HTTP 200). Nagrania z mikrofonu nie testowałem (wymaga przeglądarki z mikrofonem).
 
 ## 2026-11-14 — poprawki po review tras po ulicach
 
@@ -554,7 +554,7 @@ Narzędzia: Claude Code (Claude Sonnet 5.5) w aplikacji desktopowej Claude, skil
 ## 2026-11-14 — domyślny styl: Szałwia
 
 - **Co zrobiono:** `DEFAULT_DESIGN_VARIANT = 'szalwia'` (`frontend/src/lib/designVariants.ts`), `data-design="szalwia"` w `frontend/index.html` (bez migotania przed startem Reacta); testy `DesignSwitcher.test.tsx`, `App.test.tsx`, `MapView.test.tsx` dostosowane (domyślne kolory tras ze stylu Szałwia).
-- **Uwaga:** osoby, które już wybrały styl, zachowują wybór w `localStorage` (`gogdansk:design-variant`); domyślny dotyczy nowych odwiedzin. Wdrożono na VPS (tylko `frontend-dist`, 19:5x): `https://jpvibes.pl/gogdansk/` ładuje się w stylu Szałwia.
+- **Uwaga:** osoby, które już wybrały styl, zachowują wybór w `localStorage` (`gogdansk:design-variant`); domyślny dotyczy nowych odwiedzin. Wdrożono na VPS (tylko `frontend-dist`, 19:5x): `https://jpajak479.pl/gogdansk/` ładuje się w stylu Szałwia.
 
 ## 2026-11-14 — szybszy asystent (czas odpowiedzi ok. 17 s → ok. 6,5 s)
 

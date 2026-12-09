@@ -28,7 +28,7 @@ export function BrandMarkLink() {
 }
 
 /** Pełne wideo z prezentacją aplikacji (wdrożona wersja online); działa też z lokalnie uruchomionej kopii. */
-export const DEMO_VIDEO_URL = 'https://jpvibes.pl/gogdansk/film/gogdansk.mp4'
+export const DEMO_VIDEO_URL = 'https://jpajak479.pl/gogdansk/film/gogdansk.mp4'
 
 /** Okrągły przycisk obok mikrofonu (poza zielonym pasem nawigacji); otwiera okno z odtwarzaczem filmu. */
 export function DemoVideoButton() {
